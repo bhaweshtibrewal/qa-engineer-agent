@@ -1,0 +1,14 @@
+{
+  "name": "qa-engineer-agent",
+  "description": "Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found. Writes a minimal plan when none is given, checks real pages cold at two phone widths, runs timed exploratory and basic keyboard accessibility passes. Use it to run an end-to-end proof, write a test for a bug, triage a failure in the full suite or verify cleanup after a run.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "qa-engineer-agent",
+      "source": "./",
+      "description": "Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found. Writes a minimal plan when none is given, checks real pages cold at two phone widths, runs timed exploratory and basic keyboard accessibility passes. Use it to run an end-to-end proof, write a test for a bug, triage a failure in the full suite or verify cleanup after a run."
+    }
+  ]
+}
