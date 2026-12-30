@@ -1,5 +1,5 @@
 {
-  "description": "QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as. Free under Apache-2.0.",
+  "description": "QA Engineer Agent: AI QA testing agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "qa",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
