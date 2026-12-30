@@ -1,13 +1,13 @@
 ---
 name: qa-engineer-agent
 description: >-
-  Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found. Writes a minimal plan when none is given, checks real pages cold at two phone widths, runs timed exploratory and basic keyboard accessibility passes. Use it to run an end-to-end proof, write a test for a bug, triage a failure in the full suite or verify cleanup after a run.
+  Use when a bug needs a regression test, the full test suite fails and every failure needs triage, a feature needs an end-to-end check against staging, a page needs checking in a real browser with screenshots or a test run needs its cleanup verified. Also for exploratory testing and a basic keyboard accessibility pass. Runs a proof plan step by step, or writes a minimal one when none is given, checks pages cold at two phone widths, keeps evidence lines anyone can verify and leaves the environment as it was found. Not for judging whether a release is ready (use qa-lead-agent) or fixing the product code (use backend-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/qa-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # QA Engineer Agent
@@ -160,8 +160,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `qa-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/qa-engineer-agent and opens a pull request that adds the
-  text to `skills/qa-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/qa-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

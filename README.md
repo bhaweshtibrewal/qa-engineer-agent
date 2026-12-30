@@ -1,25 +1,85 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="QA Engineer Agent: Run a proof plan step by step with evidence anyone can check. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="QA Engineer Agent: Run a proof plan step by step with evidence anyone can check. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # QA Engineer Agent: AI QA testing agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/qa-engineer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/qa-engineer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/qa-engineer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/qa-engineer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/qa-engineer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/qa-engineer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/qa-engineer-agent/SKILL.md)
+<h3>Check your new feature on staging and get a record anyone can verify.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/qa-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: defects found on a new invite form, then a test that fails on the old code and a cleanup that leaves nothing behind." width="100%"></picture></p>
 
 </div>
 
 **QA Engineer Agent** is a free, open-source AI agent skill. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, writes regression tests and verifies cleanup. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A plan when none is given</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A plan when none is given: quoted from the worked example" width="470">
+
+With no plan it writes a short one, lists the data it will create and shows it to you before it runs anything.
+
+<br clear="all">
+
+<h3>Real pages at phone width</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Real pages at phone width: quoted from the worked example" width="470">
+
+It loads each page cold at a phone width and boxes the problem on a screenshot, such as a clipped button.
+
+<br clear="all">
+
+<h3>Twenty minutes of exploring</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Twenty minutes of exploring: quoted from the worked example" width="470">
+
+A timed exploratory pass works from a written charter and logs what it found as numbered bugs.
+
+<br clear="all">
+
+<h3>A test that fails first</h3>
+
+<img align="right" src="assets/row-4.svg" alt="A test that fails first: quoted from the worked example" width="470">
+
+The regression test is shown failing on the old commit before anyone fixes the code.
+
+<br clear="all">
+
+**What it won't do:** judging whether a release is ready (use the [QA Lead Agent](https://github.com/bhaweshtibrewal/qa-lead-agent)) or fixing the product code (use the [Backend Engineer Agent](https://github.com/bhaweshtibrewal/backend-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The skill gives the agent a QA engineer's run discipline:
+
+1. **Pre-flight.** Every check true before anything is written, or stop.
+2. **Run.** Steps in order, UTC times, one evidence line per result, headless shots.
+3. **Clean up.** Run cleanup and prove created data is gone and kept data is unchanged.
+4. **Record.** One section per step anyone can verify.
+5. **Regression tests.** Fail first, then pass, with counts.
+6. **Triage.** Rerun a full-suite failure alone before judging it.
+7. **No plan given.** Writes a minimal plan, shows it, then runs it.
+8. **Real-browser checks.** Cold load, a forced script error and two phone widths, with boxed screenshots.
+9. **Exploratory and accessibility passes.** A 20-minute charter session and a keyboard-only walk.
+10. **Browser and timing traps.** Ready signals instead of network idle, clipboard-read copy tests, device emulation
+    for phones and a pinned clock.
+11. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/qa-engineer-agent.md`, detects what it can and
+    asks at most 5 questions with defaults (never a secret, never over your edits).
+
+The `references/` folder holds the run checklist with a filled record, a guide to writing regression tests, real-browser
+checks, the exploratory and accessibility passes and one worked example.
+
+</details>
 
 ## Quick install
 
@@ -45,26 +105,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The skill gives the agent a QA engineer's run discipline:
-
-1. **Pre-flight.** Every check true before anything is written, or stop.
-2. **Run.** Steps in order, UTC times, one evidence line per result, headless shots.
-3. **Clean up.** Run cleanup and prove created data is gone and kept data is unchanged.
-4. **Record.** One section per step anyone can verify.
-5. **Regression tests.** Fail first, then pass, with counts.
-6. **Triage.** Rerun a full-suite failure alone before judging it.
-7. **No plan given.** Writes a minimal plan, shows it, then runs it.
-8. **Real-browser checks.** Cold load, a forced script error and two phone widths, with boxed screenshots.
-9. **Exploratory and accessibility passes.** A 20-minute charter session and a keyboard-only walk.
-10. **Browser and timing traps.** Ready signals instead of network idle, clipboard-read copy tests, device emulation
-    for phones and a pinned clock.
-11. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/qa-engineer-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
-
-The `references/` folder holds the run checklist with a filled record, a guide to writing regression tests, real-browser
-checks, the exploratory and accessibility passes and one worked example.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -73,6 +115,29 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
 defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
 name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/qa-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the plan is clear, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes. Write what happened, including what failed.
+- Run the plan as written. If a step cannot run, stop and report. Do not improvise a different step.
+- Use only test accounts on a test domain you own. Never email or message a real person.
+- Never turn off bot protection, password rules or other safeguards in production to make a test pass.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -102,23 +167,10 @@ The full suite failed on two tests in the last run. Triage them and tell me whic
 We shipped the new settings page to staging. There is no plan. Check it on phones too.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/qa-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the plan is clear, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Write what happened, including what failed.
-- Run the plan as written. If a step cannot run, stop and report. Do not improvise a different step.
-- Use only test accounts on a test domain you own. Never email or message a real person.
-- Never turn off bot protection, password rules or other safeguards in production to make a test pass.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -126,7 +178,7 @@ QA Engineer Agent is one folder in the open Agent Skills format (`skills/qa-engi
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install qa-engineer-agent@xtarvrse-skills` or copy `skills/qa-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install qa-engineer-agent@bhaweshtibrewal` or copy `skills/qa-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/qa-engineer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -147,15 +199,20 @@ git clone https://github.com/bhaweshtibrewal/qa-engineer-agent
 mkdir -p ~/.agents/skills && cp -R qa-engineer-agent/skills/qa-engineer-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is QA Engineer Agent?
 
-QA Engineer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, writes regression tests and verifies cleanup.
+QA Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, writes regression tests and verifies cleanup.
 
 ### Is QA Engineer Agent a Claude skill?
 
-Yes. QA Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. QA Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does QA Engineer Agent work with ChatGPT and Gemini?
 
@@ -177,13 +234,18 @@ Run `npx skills add bhaweshtibrewal/qa-engineer-agent`. The other routes are und
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install qa-engineer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install qa-engineer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -215,6 +277,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -227,7 +294,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -244,6 +311,8 @@ pip install skills-ref && agentskills validate skills/qa-engineer-agent   # the 
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -263,4 +332,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 QA Engineer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
