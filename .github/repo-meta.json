@@ -1,6 +1,6 @@
 {
   "description": "QA Engineer Agent: AI QA testing agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/qa-engineer-agent/",
   "topics": [
     "qa",
     "testing",
