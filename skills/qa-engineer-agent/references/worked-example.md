@@ -39,11 +39,11 @@ Step 5 repeat invite      10:04:30 to 10:04:31 UTC  second invite inv_5522 creat
 ## 5. Exploratory pass (20 minutes)
 
 Charter: "Explore the invite form with long and unusual addresses to find input bugs." Found: an address with a plus
-sign is refused. Logged as bug 3.
+sign is refused. Logged as bug 4 (1 is the repeat invite, 2 and 3 the two shots).
 
 ## 6. Accessibility pass
 
-Keyboard only: all controls reachable. Focus ring missing on "Send invite". Logged as bug 4.
+Keyboard only: all controls reachable. Focus ring missing on "Send invite". Logged as bug 5.
 
 ## 7. Regression test
 
