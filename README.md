@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="QA Engineer Agent: Run a proof plan step by step with evidence anyone can check. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="QA Engineer Agent: Open your page seven ways and see what breaks for a stranger. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # QA Engineer Agent: AI QA testing agent
 
-<h3>Check your new feature on staging and get a record anyone can verify.</h3>
+<h3>Open your page seven ways and see what breaks for a stranger.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: defects found on a new invite form, then a test that fails on the old code and a cleanup that leaves nothing behind." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a founder says the page looks good on a laptop, then the page check lists what a stranger runs into on a phone and a small laptop." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A plan when none is given</h3>
+<h3>The line that costs orders comes first</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A plan when none is given: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The line that costs orders comes first: quoted from the worked example" width="470">
 
-With no plan it writes a short one, lists the data it will create and shows it to you before it runs anything.
+It says what to fix before you launch and what can wait.
 
 <br clear="all">
 
-<h3>Real pages at phone width</h3>
+<h3>A plan when none is given</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Real pages at phone width: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A plan when none is given: quoted from the worked example" width="470">
 
-It loads each page cold at a phone width and boxes the problem on a screenshot, such as a clipped button.
+With no plan it writes a short one, lists the data it will create and shows it to you before it runs anything.
 
 <br clear="all">
 
@@ -55,7 +55,7 @@ The regression test is shown failing on the old commit before anyone fixes the c
 
 <br clear="all">
 
-**What it won't do:** judging whether a release is ready (use the [QA Lead Agent](https://github.com/bhaweshtibrewal/qa-lead-agent)) or fixing the product code (use the [Backend Engineer Agent](https://github.com/bhaweshtibrewal/backend-engineer-agent)).
+**What it won't do:** the verdict on a release in a larger team (use the [QA Lead Agent](https://github.com/bhaweshtibrewal/qa-lead-agent)) or a security test (use the [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
