@@ -23,23 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**"Looks good on my laptop."** On a smaller one the cookie bar lies on top of the order button. The page check opens an address
-seven ways: phone, narrow, small laptop, no script, ad blocker, less motion and with its data calls failing. Then it lists what
-a stranger runs into, with a boxed picture of each:
-
-```text
-$ node scripts/page_check.mjs http://127.0.0.1:8797/ --shots shots-today
-  FAIL  phone     page scrolls sideways: div "Large, 36 a month" (490 px on a 390 px screen)
-  FAIL  phone     dead links: /a (404); /b (404)
-  FAIL  laptop    covered, cannot be pressed: [...] button.buy "Start my box" (under div.cookie "We use cookies.")
-  FAIL  no script 158 of 342 characters of text can be read (46%). Hidden: "How it works"
-1 page, 12 FAIL, 2 LOOK.
-```
-
-Shortened. **It needs [Playwright](https://playwright.dev/docs/intro) in your project** and never installs it. It uses the
-network for the addresses you name, never clicks and never sends a form. It does not see Safari, colour contrast or what
-happens after a click. To try it, serve `scripts/sample-page` with `python3 -m http.server 8797`.
-
 <h3>A plan when none is given</h3>
 
 <img align="right" src="assets/row-1.svg" alt="A plan when none is given: quoted from the worked example" width="470">
@@ -76,6 +59,23 @@ The regression test is shown failing on the old commit before anyone fixes the c
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**"Looks good on my laptop."** On a smaller one the cookie bar lies on top of the order button. The page check opens an address
+seven ways: phone, narrow, small laptop, no script, ad blocker, less motion and with its data calls failing. Then it lists what
+a stranger runs into, with a boxed picture of each:
+
+```text
+$ node scripts/page_check.mjs http://127.0.0.1:8797/ --shots shots-today
+  FAIL  phone     page scrolls sideways: div "Large, 36 a month" (490 px on a 390 px screen)
+  FAIL  phone     dead links: /a (404); /b (404)
+  FAIL  laptop    covered, cannot be pressed: [...] button.buy "Start my box" (under div.cookie "We use cookies.")
+  FAIL  no script 158 of 342 characters of text can be read (46%). Hidden: "How it works"
+1 page, 12 FAIL, 2 LOOK.
+```
+
+Shortened. **It needs [Playwright](https://playwright.dev/docs/intro) in your project** and never installs it. It uses the
+network for the addresses you name, never clicks and never sends a form. It does not see Safari, colour contrast or what
+happens after a click. To try it, serve `scripts/sample-page` with `python3 -m http.server 8797`.
 
 1. **The page check.** Seven ways to open a page: what is cut off, covered, dead, unlabelled, too small or never shown.
 2. **What each line means.** Who runs into it, the usual cause, the fix and what to repair first.
