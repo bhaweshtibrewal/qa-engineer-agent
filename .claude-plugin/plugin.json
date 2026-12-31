@@ -1,7 +1,7 @@
 {
   "name": "qa-engineer-agent",
   "description": "Use when a feature or a page needs to be tried in a real browser: \"check my page before I launch\", testing a sign-up or invite flow on staging, checking pages at phone width, writing a regression test for a bug, finding out why a test fails or proving with screenshots that something works. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Not for the verdict on a release in a larger team (use qa-lead-agent) or a security test (use security-engineer-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

@@ -2,6 +2,16 @@
 
 All notable changes to QA engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Found by an independent review.
+
+- Fixed: when an address sent the visitor to another page, `page_check.mjs` reported that page under the address you typed. With a sign-in file that had run out the sign-in page got the clean result. It says NOT CHECKED now for a sign-in page or another host and names the page for a move on the same site. **A check that passed before can fail or end with exit code 2 now. Run it again on pages behind a sign-in.**
+- Fixed: a page with a script that never ends kept the check waiting for good. It stops after 20 seconds and says so.
+- Fixed: links are asked with HEAD or for one byte, so a link to a large file is not downloaded.
+- Fixed: control codes and invisible characters of a page went to your screen. Script errors stand in quotes.
+- Fixed: two addresses with the same path wrote over each other's picture. With more than one address each picture starts with its number.
+
 ## v0.5.1
 
 - Fixed: `page_check.mjs` looked for covered buttons in the first screen only and did not say so. A cookie bar over the only Buy button at the end of a page passed. It scrolls to each button, link and field now and says when one cannot be scrolled free. **A page that passed before can fail now.**

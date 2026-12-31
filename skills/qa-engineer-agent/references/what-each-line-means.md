@@ -17,6 +17,8 @@ Which lines cost you customers, what usually causes them and the fix. Sources re
 | iPhones zoom in on this field | iPhones, known for years ([CSS-Tricks](https://css-tricks.com/16px-or-larger-text-prevents-ios-form-zoom/), not an Apple page) | 16 px text in the field on phones |
 | field without a label, link without a name, picture without alt | people who listen to the page | `<label for>`, `aria-label`, `alt`. A placeholder is not a label. A picture that only decorates gets `alt=""` |
 | dead links | everybody | A page that moved. The address is in the line |
+| NOT CHECKED, this address sends the visitor to another page | nobody yet, the check never saw your page | A sign-in that ran out or a move to another host. Make the `--state` file again or give the new address |
+| NOT CHECKED: the page stops answering | everybody on that page | A script that never ends. The browser tab would freeze too |
 | link that goes nowhere | everybody | `href="#"` left from the draft |
 
 ## Order of repair

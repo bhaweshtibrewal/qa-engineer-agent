@@ -147,7 +147,31 @@ function readable() {
 }
 
 let fails = 0, looks = 0, opened = 0;
-const say = (level, how, text) => { fails += level === "FAIL"; looks += level === "LOOK"; console.log(`  ${level}  ${how.padEnd(9)} ${text}`); };
+const clean = (text) => String(text).replace(/[\p{Cc}\p{Cf}]/gu, ""); // no control codes or invisible characters of a page on your screen
+const say = (level, how, text) => { fails += level === "FAIL"; looks += level === "LOOK"; console.log(`  ${level}  ${how.padEnd(9)} ${clean(text)}`); };
+/* A page with a script that never ends does not answer any more: wait for it only so long. */
+const within = (work, ms = opt.timeout) => {
+  let timer;
+  return Promise.race([work, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`the page stops answering, no answer in ${ms / 1000} seconds. Look for a script that never ends`)), ms); })]).finally(() => clearTimeout(timer));
+};
+/* Where a visitor ends, when that is not the page you named. http to https, www and a slash at the end do not count. */
+const place = (u) => { const p = new URL(u); return p.host.replace(/^www\./, "").replace(/:(80|443)$/, "") + (p.pathname.replace(/\/+$/, "") || "/"); };
+const SIGN_IN = /(?:^|[/_-])(?:log-?in|sign-?in|sso|auth|authorize|session)(?:[/_.-]|$)/i;
+/* The answer of a link without its content: HEAD first, then one byte. Follows up to 5 redirects, only on this site. */
+async function answer(request, link) {
+  let at = link;
+  for (let i = 0; i < 6; i++) {
+    const o = { maxRedirects: 0, timeout: opt.timeout };
+    let r = await request.fetch(at, { ...o, method: "HEAD" }).catch(() => null);
+    if (!r || r.status() >= 400) r = await request.fetch(at, { ...o, headers: { Range: "bytes=0-0" } }).catch(() => null);
+    if (!r) return 0;
+    if (r.status() === 416) return 200; // an empty file
+    const next = r.status() >= 300 && r.status() < 400 && r.headers().location;
+    if (!next || new URL(next, at).origin !== new URL(link).origin) return r.status();
+    at = new URL(next, at).href;
+  }
+  return 0;
+}
 const cut = (list, n = 5) => list.slice(0, n).join("; ") + (list.length > n ? ` and ${list.length - n} more` : "");
 if (opt.shots) fs.mkdirSync(opt.shots, { recursive: true });
 
@@ -168,51 +192,70 @@ async function open(url, how, ctxOpt, setup) {
     // Not "network idle": apps that poll never get there. Scroll through instead, so late parts get their chance.
     await page.waitForTimeout(700);
     if (ctxOpt.javaScriptEnabled !== false) {
-      await page.evaluate(async () => { for (let y = 0; y < Math.min(document.body.scrollHeight, 30000); y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
+      await within(page.evaluate(async () => { for (let y = 0; y < Math.min(document.body.scrollHeight, 30000); y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); }));
       await page.waitForTimeout(900);
     }
   } catch (e) { error = String(e.message).split("\n")[0].slice(0, 140); }
-  return { ctx, page, log, status, error };
+  return { ctx, page, log, status, error, end: page.url() };
 }
-async function shot(page, url, how, found) {
+async function shot(page, url, how, found, no) {
   if (!opt.shots) return;
-  await page.addStyleTag({ content: found.map((f) => `[data-page-check="${f.id}"]{outline:3px solid #e00000!important;outline-offset:2px}`).join("") }).catch(() => {});
-  const file = (new URL(url).pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home") + `-${how}.png`;
+  await within(page.addStyleTag({ content: found.map((f) => `[data-page-check="${f.id}"]{outline:3px solid #e00000!important;outline-offset:2px}`).join("") })).catch(() => {});
+  const file = (urls.length > 1 ? `${no + 1}-` : "") + (new URL(url).pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home") + `-${how}.png`;
   await page.screenshot({ path: path.join(opt.shots, file), fullPage: true, timeout: 15000 }).catch(() => {});
 }
 
 const seenLinks = new Map();
-for (const url of urls) {
+for (const [no, url] of urls.entries()) {
   console.log(url);
   const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
   let base = null, told = new Set();
   for (const [how, o] of [["phone", phone], ["narrow", { ...phone, viewport: { width: 320, height: 640 } }], ["laptop", { viewport: { width: 1440, height: 700 } }]]) {
-    const { ctx, page, log, status, error } = await open(url, how, o);
+    const { ctx, page, log, status, error, end } = await open(url, how, o);
     if (error || status >= 400 || !status) {
       say("FAIL", how, error ? `does not open: ${error}` : `answers ${status}`);
       await ctx.close();
       if (how === "phone") break;
       continue;
     }
+    if (place(end) !== place(url)) {
+      const to = place(end).slice(0, 100), signIn = SIGN_IN.test(new URL(end).pathname) && !SIGN_IN.test(new URL(url).pathname);
+      if (signIn || new URL(end).host.replace(/^www\./, "") !== new URL(url).host.replace(/^www\./, "")) {
+        say("FAIL", how, `NOT CHECKED, this address sends the visitor to ${to}.` + (signIn ? (opt.state ? " The sign-in file may be too old" : " It may want --state with a test account") : ""));
+        await ctx.close();
+        if (how === "phone") break;
+        continue;
+      }
+      if (how === "phone") say("LOOK", how, `this address ends at ${to}. The lines below are about that page`);
+    }
+    let seen, text;
+    try {
+      seen = await within(page.evaluate(inspect, { touch: how !== "laptop" }), Math.max(opt.timeout, 60000)); // it waits at each covered button
+      text = await within(page.evaluate(readable));
+    } catch (e) {
+      say("FAIL", how, `NOT CHECKED: ${String(e.message).split("\n")[0].slice(0, 140)}`);
+      await ctx.close();
+      if (how === "phone") break;
+      continue;
+    }
     opened++;
-    const found = (await page.evaluate(inspect, { touch: how !== "laptop" })).filter((f) => !told.has(f.kind + f.what.split(" (")[0]) && !(how === "narrow" && f.kind === "page scrolls sideways" && told.has(f.kind)));
-    const text = await page.evaluate(readable);
+    const found = seen.filter((f) => !told.has(f.kind + f.what.split(" (")[0]) && !(how === "narrow" && f.kind === "page scrolls sideways" && told.has(f.kind)));
     const kinds = new Map();
     for (const f of found) kinds.set(f.level + f.kind, [...(kinds.get(f.level + f.kind) || []), f]);
     for (const g of kinds.values()) { say(g[0].level, how, `${g[0].kind}: ${cut(g.map((f) => f.what))}`); told.add(g[0].kind); g.forEach((f) => told.add(f.kind + f.what.split(" (")[0])); }
     if (how === "phone") {
-      base = { ...text, calls: log.calls, third: log.third };
-      if (log.errors.length) say("FAIL", how, `script error: ${cut([...new Set(log.errors)], 3)}`);
+      base = { ...text, end: place(end), calls: log.calls, third: log.third };
+      if (log.errors.length) say("FAIL", how, `script error: ${cut([...new Set(log.errors)].map((e) => `"${e}"`), 3)}`);
       if (log.bad.length) say("FAIL", how, `files or calls that fail: ${cut([...new Set(log.bad)])}`);
       if (text.gone.length) say("FAIL", how, `text that never shows up: ${cut(text.gone.map((t) => `"${t.slice(0, 40)}"`), 3)}`);
-      const links = await page.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href.split("#")[0]))].filter((h) => h.startsWith(location.origin + "/")));
+      const links = await within(page.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href.split("#")[0]))])).catch(() => []).then((all) => all.filter((h) => h.startsWith(new URL(end).origin + "/")));
       const risky = links.filter((l) => /log-?out|sign-?out|delete|remove|unsubscribe|cancel/i.test(l)), safe = links.filter((l) => !risky.includes(l));
-      for (const l of safe.slice(0, opt.links)) if (!seenLinks.has(l)) seenLinks.set(l, await page.request.get(l, { maxRedirects: 5, timeout: opt.timeout }).then((r) => r.status(), () => 0));
+      for (const l of safe.slice(0, opt.links)) if (!seenLinks.has(l)) seenLinks.set(l, await answer(page.request, l));
       const dead = safe.filter((l) => seenLinks.has(l) && (seenLinks.get(l) >= 400 || !seenLinks.get(l)));
       if (dead.length) say("FAIL", how, `dead links: ${cut(dead.map((l) => `${new URL(l).pathname} (${seenLinks.get(l) || "no answer"})`))}`);
       if (safe.length > opt.links || risky.length) console.log(`        ${how.padEnd(9)} links not tried: ${Math.max(0, safe.length - opt.links)} over the limit, ${risky.length} that sound like sign-out or delete`);
     }
-    if (found.length) await shot(page, url, how, found);
+    if (found.length) await shot(page, url, how, found, no);
     await ctx.close();
   }
   if (!base) continue;
@@ -222,9 +265,12 @@ for (const url of urls) {
     ["data fails", "data-fails", phone, (p) => p.route("**/*", (r) => ["fetch", "xhr"].includes(r.request().resourceType()) ? r.abort("failed") : r.continue()), base.calls > 0]];
   for (const [how, file, o, setup, needed] of odd) {
     if (!needed) { console.log(`  --    ${how.padEnd(9)} not needed: the page has no ${how === "ad block" ? "scripts of other companies" : "data calls"}`); continue; }
-    const { ctx, page, log, status, error } = await open(url, how, o, setup);
+    const { ctx, page, log, status, error, end } = await open(url, how, o, setup);
     if (error || !status || status >= 400) { say("FAIL", how, error || `answers ${status}`); await ctx.close(); continue; }
-    const t = await page.evaluate(readable), share = base.chars ? Math.round(100 * t.chars / base.chars) : 100;
+    if (place(end) !== base.end) { say("LOOK", how, `ends at ${place(end).slice(0, 100)} and not at ${base.end.slice(0, 100)}: not compared`); await ctx.close(); continue; }
+    const t = await within(page.evaluate(readable)).catch(() => null);
+    if (!t) { say("FAIL", how, "NOT CHECKED: the page stops answering"); await ctx.close(); continue; }
+    const share = base.chars ? Math.round(100 * t.chars / base.chars) : 100;
     const lost = `${t.chars} of ${base.chars} characters of text can be read (${share}%)`;
     if (how === "no script" && share < 5) say("LOOK", how, `${lost}: normal for an app behind a sign-in, bad for a page that should be found and shared`);
     else if (share < 50) say(how === "data fails" ? "LOOK" : "FAIL", how, lost + (t.gone.length ? `. Hidden: "${t.gone[0].slice(0, 40)}"` : ""));
@@ -232,8 +278,8 @@ for (const url of urls) {
     else if (how === "data fails") say("LOOK", how, `the page reads the same (${share}%): does it tell the visitor that something is missing?`);
     else console.log(`  ok    ${how.padEnd(9)} ${lost}`);
     const fresh = how === "ad block" || how === "data fails" ? log.errors : [];
-    if (fresh.length) say("FAIL", how, `script error: ${cut([...new Set(fresh)], 2)}`);
-    if (share < 90 || how === "data fails") await shot(page, url, file, []);
+    if (fresh.length) say("FAIL", how, `script error: ${cut([...new Set(fresh)].map((e) => `"${e}"`), 2)}`);
+    if (share < 90 || how === "data fails") await shot(page, url, file, [], no);
     await ctx.close();
   }
 }

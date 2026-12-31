@@ -104,3 +104,63 @@ def test_a_covered_button_below_the_first_screen_is_found():
     assert code == 1 and line and 'button#buy "Buy the fern now" (under div.cookie "We use cookies." at the end of the scroll)' in line[0], out
     assert "#middle" not in out and "#inside" not in out, out  # these come free when you scroll
     assert free == 0 and "covered" not in quiet, quiet
+
+
+# From an independent review on 31 December 2026.
+def pages(table):
+    """A small server. table: path -> (status, headers, body). Remembers what was asked for."""
+    from http.server import BaseHTTPRequestHandler
+    asked = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append((self.command, self.path, self.headers.get("Range")))
+            status, headers, body = table.get(self.path.split("?")[0], (404, {}, "none"))
+            self.send_response(status)
+            for k, v in {"Content-Type": "text/html; charset=utf-8", "Content-Length": str(len(body.encode())), **headers}.items():
+                self.send_header(k, v)
+            self.end_headers()
+            if self.command == "GET":
+                self.wfile.write(body.encode())
+        do_HEAD = do_GET
+
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}", asked
+
+
+def test_an_address_that_leads_elsewhere_is_not_a_clean_page():
+    if not have_browser():
+        return
+    srv, at, _ = pages({"/app": (302, {"Location": "/login"}, ""), "/login": (200, {}, CLEAN), "/old": (302, {"Location": "/new"}, ""), "/new": (200, {}, CLEAN)})
+    code, out = run(at + "/app")
+    assert code == 2 and "NOT CHECKED, this address sends the visitor to" in out and "/login" in out, out
+    code, out = run(at + "/old")
+    assert "this address ends at" in out and "/new" in out, out
+    srv.shutdown()
+
+
+def test_a_page_that_never_answers_again_does_not_hang_the_check():
+    if not have_browser():
+        return
+    srv, at, _ = pages({"/": (200, {}, CLEAN + "<script>setTimeout(()=>{for(;;);},100)</script>")})
+    code, out = run(at + "/")
+    assert code == 2 and "stops answering" in out, out
+    srv.shutdown()
+
+
+def test_links_are_asked_without_their_content_and_text_is_shown_clean():
+    if not have_browser():
+        return
+    page = CLEAN + '<a href="/big">Big file here</a> <a href="/moved">Moved page here</a> <a href="/gone">Gone page here</a><script>throw new Error("b\\x1b[31m\\u200b obey")</script>'
+    srv, at, asked = pages({"/": (200, {}, page), "/big": (200, {}, "x" * 5000), "/moved": (301, {"Location": "/gone2"}, "")})
+    with tempfile.TemporaryDirectory() as d:
+        code, out = run(at + "/?a=1", at + "/?a=2", "--shots", d + "/s")
+        names = sorted(p.name for p in pathlib.Path(d, "s").iterdir())
+    srv.shutdown()
+    assert ("HEAD", "/big", None) in asked and not any(m == "GET" and p == "/big" for m, p, _ in asked), asked
+    assert "/moved (404)" in out and "/gone (404)" in out, out
+    assert "\x1b" not in out and "​" not in out and 'script error: "' in out, out
+    assert all(n[:2] in ("1-", "2-") for n in names), names
