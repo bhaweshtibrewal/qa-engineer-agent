@@ -9,7 +9,7 @@ Which lines cost you customers, what usually causes them and the fix. Sources re
 | no script: under half can be read | people on a bad connection, many robots that read pages | The same fade-in, or a page that is built in the browser. Render the words on the server |
 | ad block: text is gone or a script fails | people who block scripts of other companies | Your code calls a tracker that is not there. `window.posthog?.capture(...)` |
 | data fails: the page reads the same | everybody on the day your API is down | No message for it. Say what is missing and offer "Try again" |
-| covered, cannot be pressed | people with a small laptop or phone | A cookie bar, a chat bubble or a sticky header on top of the button. Give the page padding of the same height |
+| covered, cannot be pressed ("at the end of the scroll": it cannot be scrolled free) | people with a small laptop or phone | A cookie bar, a chat bubble or a sticky header on top of the button. Give the page padding of the same height |
 | page scrolls sideways | phones | One element with a fixed width. The line names it. `min-width: 0`, `max-width: 100%` or let the row wrap |
 | the same on narrow (320 px) | people who zoom in: [WCAG 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) uses 320 px, which is a 1280 px screen at 400% | As above |
 | text is cut off | everybody, first in a longer language | A box with a fixed width or height. Let it grow |

@@ -8,7 +8,8 @@ Needs Playwright in your project (npm i -D playwright) and a browser. It never i
 addresses you name, their files and the links on them to the same site. It never clicks, types or sends a form.
 
 Each page is opened seven ways: phone (390 px), narrow (320 px), laptop (1440 x 700), with no script at all, with the scripts
-of other companies blocked (as an ad blocker does), with less motion asked for and with its data calls failing.
+of other companies blocked (as an ad blocker does), with less motion asked for and with its data calls failing. For "covered" it
+scrolls to each button, link and field and looks at what lies on its middle. A control that is out of sight inside a box with its own scroll bar is not tried.
 FAIL is broken for somebody, LOOK needs your eye. --state is a Playwright sign-in file of a TEST account: it is not printed.
 Exit codes: 0 no FAIL, 1 at least one FAIL, 2 nothing was checked. */
 import fs from "node:fs";
@@ -53,7 +54,7 @@ for (const how of [{}, { channel: "chrome" }, { channel: "msedge" }]) {
 if (!browser) stop("no browser starts. Run: npx playwright install chromium (" + String(last.message).split("\n")[0].slice(0, 120) + ")");
 
 /* Runs inside the page. Returns what is visible and what is wrong with it. */
-function inspect({ touch }) {
+async function inspect({ touch }) {
   const W = document.documentElement.clientWidth, H = innerHeight, out = [];
   const name = (el) => {
     const tag = el.tagName.toLowerCase(), cls = typeof el.className === "string" && el.className.trim().split(/\s+/)[0];
@@ -107,6 +108,25 @@ function inspect({ touch }) {
     const top = document.elementFromPoint(x, y);
     if (top && !e.contains(top) && !top.contains(e) && !(e.labels && [...e.labels].some((l) => l.contains(top)))) add("FAIL", "covered, cannot be pressed", e, `(under ${name(top)})`);
   }
+  /* and further down: scroll each control to the middle, as far as the page goes, then look again */
+  const clipped = (e, x, y) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const q = p.getBoundingClientRect(); if (getComputedStyle(p).overflow !== "visible" && (x < q.left || x > q.right || y < q.top || y > q.bottom)) return true; } return false; };
+  const cover = (e) => {
+    const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+    if (y < 0 || y > innerHeight || x < 0 || x > W || clipped(e, x, y)) return null;
+    const top = document.elementFromPoint(x, y);
+    return top && !e.contains(top) && !top.contains(e) && !(e.labels && [...e.labels].some((l) => l.contains(top))) ? top : null;
+  };
+  for (const e of act) {
+    scrollTo({ top: 0, behavior: "instant" });
+    const r = e.getBoundingClientRect(), y = r.y + r.height / 2;
+    if (y <= H || getComputedStyle(e).pointerEvents === "none") continue;
+    scrollTo({ top: y - H / 2, behavior: "instant" });
+    if (!cover(e)) continue;
+    await new Promise((done) => setTimeout(done, 400)); // a bar that slides away while you scroll gets its time
+    const top = cover(e);
+    if (top) add("FAIL", "covered, cannot be pressed", e, `(under ${name(top)}${scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? " at the end of the scroll" : " when you scroll to it"})`);
+  }
+  scrollTo({ top: 0, behavior: "instant" });
   for (const e of document.images) {
     if (e.complete && !e.naturalWidth && (e.currentSrc || e.getAttribute("src"))) add("FAIL", "picture does not load", e, `(${(e.getAttribute("src") || "").slice(0, 60)})`);
     else if (!e.hasAttribute("alt") && shown(e)) add("FAIL", "picture without alt text", e, `(${(e.getAttribute("src") || "").split("/").pop().slice(0, 40)})`);

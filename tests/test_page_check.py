@@ -78,3 +78,29 @@ def test_clean_page_and_dead_server():
         srv.server_close()
         code, out = run(url)
         assert code == 2, out
+
+
+LONG = """<!doctype html><html lang=en><meta name=viewport content="width=device-width"><title>x</title><style>body{margin:0}
+.cookie{position:fixed;left:0;right:0;bottom:0;height:90px;background:#ddd}.panel{height:100px;overflow:auto}</style><h1>A long page about ferns</h1>
+<p>Everything on this page can be read, on every screen.</p>
+<button id=middle style="display:block;margin-top:1200px;height:40px">Read more ferns</button>
+<div class=panel><p style="height:900px">Rules of the shop.</p><button id=inside style="height:40px">Print the rules</button></div>
+<button id=buy style="display:block;margin-top:900px;height:40px">Buy the fern now</button>%s</html>"""
+
+
+def test_a_covered_button_below_the_first_screen_is_found():
+    # A blind reader of 2026-12-31: a cookie bar lay over the only Buy button at the end of the page and nothing was said.
+    if not have_browser():
+        return
+    with tempfile.TemporaryDirectory() as d:
+        page = pathlib.Path(d) / "index.html"
+        page.write_text(LONG % "<div class=cookie>We use cookies.</div>", encoding="utf-8")
+        srv, url = serve(d)
+        code, out = run(url)
+        page.write_text(LONG % "<div style='height:120px'></div><div class=cookie>We use cookies.</div>", encoding="utf-8")
+        free, quiet = run(url)
+        srv.shutdown()
+    line = [x for x in out.splitlines() if "covered, cannot be pressed" in x]
+    assert code == 1 and line and 'button#buy "Buy the fern now" (under div.cookie "We use cookies." at the end of the scroll)' in line[0], out
+    assert "#middle" not in out and "#inside" not in out, out  # these come free when you scroll
+    assert free == 0 and "covered" not in quiet, quiet

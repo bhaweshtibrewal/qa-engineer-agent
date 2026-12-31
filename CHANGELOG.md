@@ -2,6 +2,11 @@
 
 All notable changes to QA engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `page_check.mjs` looked for covered buttons in the first screen only and did not say so. A cookie bar over the only Buy button at the end of a page passed. It scrolls to each button, link and field now and says when one cannot be scrolled free. **A page that passed before can fail now.**
+- Said now: a control that is out of sight inside a box with its own scroll bar is not tried.
+
 ## v0.5.0
 
 - New: `scripts/page_check.mjs` opens a page seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with boxed pictures. It needs Playwright, never installs it and never clicks. Tests and a sample page included. The browser tests say SKIPPED where Playwright is missing.
