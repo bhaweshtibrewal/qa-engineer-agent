@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/qa-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/qa-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,23 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **QA Engineer Agent** is a free, open-source AI agent skill. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, writes regression tests and verifies cleanup. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**"Looks good on my laptop."** On a smaller one the cookie bar lies on top of the order button. The page check opens an address
+seven ways: phone, narrow, small laptop, no script, ad blocker, less motion and with its data calls failing. Then it lists what
+a stranger runs into, with a boxed picture of each:
+
+```text
+$ node scripts/page_check.mjs http://127.0.0.1:8797/ --shots shots-today
+  FAIL  phone     page scrolls sideways: div "Large, 36 a month" (490 px on a 390 px screen)
+  FAIL  phone     dead links: /a (404); /b (404)
+  FAIL  laptop    covered, cannot be pressed: [...] button.buy "Start my box" (under div.cookie "We use cookies.")
+  FAIL  no script 158 of 342 characters of text can be read (46%). Hidden: "How it works"
+1 page, 12 FAIL, 2 LOOK.
+```
+
+Shortened. **It needs [Playwright](https://playwright.dev/docs/intro) in your project** and never installs it. It uses the
+network for the addresses you name, never clicks and never sends a form. It does not see Safari, colour contrast or what
+happens after a click. To try it, serve `scripts/sample-page` with `python3 -m http.server 8797`.
 
 <h3>A plan when none is given</h3>
 
@@ -60,24 +77,15 @@ The regression test is shown failing on the old commit before anyone fixes the c
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill gives the agent a QA engineer's run discipline:
+1. **The page check.** Seven ways to open a page: what is cut off, covered, dead, unlabelled, too small or never shown.
+2. **What each line means.** Who runs into it, the usual cause, the fix and what to repair first.
+3. **A flow on staging.** A short plan to say yes to, then a run with test accounts and one evidence line for each step.
+4. **Three tries nobody planned.** Twice, back in the middle and a very long name.
+5. **Clean-up with proof.** Created data is gone, kept data is unchanged.
+6. **Tests for bugs.** Fail first, then pass, with counts.
+7. **Tests that fail now and then.** Alone or together, and why.
 
-1. **Pre-flight.** Every check true before anything is written, or stop.
-2. **Run.** Steps in order, UTC times, one evidence line per result, headless shots.
-3. **Clean up.** Run cleanup and prove created data is gone and kept data is unchanged.
-4. **Record.** One section per step anyone can verify.
-5. **Regression tests.** Fail first, then pass, with counts.
-6. **Triage.** Rerun a full-suite failure alone before judging it.
-7. **No plan given.** Writes a minimal plan, shows it, then runs it.
-8. **Real-browser checks.** Cold load, a forced script error and two phone widths, with boxed screenshots.
-9. **Exploratory and accessibility passes.** A 20-minute charter session and a keyboard-only walk.
-10. **Browser and timing traps.** Ready signals instead of network idle, clipboard-read copy tests, device emulation
-    for phones and a pinned clock.
-11. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/qa-engineer-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
-
-The `references/` folder holds the run checklist with a filled record, a guide to writing regression tests, real-browser
-checks, the exploratory and accessibility passes and one worked example.
+It writes records, pictures and tests. It never writes to a real person.
 
 </details>
 
@@ -110,29 +118,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/qa-engineer-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks
-at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
-name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/qa-engineer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: which pages matter most, whether there is a test account and where staging is. Skip any question, or say "reconfigure" later. No secrets are
+stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/qa-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/qa-engineer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one Node script that needs Playwright, which you install yourself. It uses the network for the addresses you name. No background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the plan is clear, go ahead and say what you assumed.
 - Never invent facts, numbers or quotes. Write what happened, including what failed.
-- Run the plan as written. If a step cannot run, stop and report. Do not improvise a different step.
-- Use only test accounts on a test domain you own. Never email or message a real person.
-- Never turn off bot protection, password rules or other safeguards in production to make a test pass.
+- A step that cannot run is "not tested", never "passed".
+- Test accounts and addresses the user owns only. Never write to a real person, never pay with a real card.
+- Never turn off a safeguard in production to make a test pass.
+- No key, password, cookie, token, private link or one-time code in a record or a picture.
 
 </details>
 
@@ -286,8 +292,9 @@ Installer commands change between versions. If one fails, check it against your 
 
 ```text
 skills/qa-engineer-agent/SKILL.md          the workflow (Agent Skills format)
-skills/qa-engineer-agent/references/       playbooks, templates and checklists
-skills/qa-engineer-agent/references/browser-and-timing-traps.md   reference
+skills/qa-engineer-agent/references/       tables, templates and the worked example
+skills/qa-engineer-agent/scripts/          the scripts the skill runs
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -306,6 +313,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # browser tests need Playwright, else they say SKIPPED
 pip install skills-ref && agentskills validate skills/qa-engineer-agent   # the skills-ref package installs agentskills
 ```
 

@@ -2,6 +2,12 @@
 
 All notable changes to QA engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/page_check.mjs` opens a page seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with boxed pictures. It needs Playwright, never installs it and never clicks. Tests and a sample page included. The browser tests say SKIPPED where Playwright is missing.
+- New: `references/what-each-line-means.md` with cause, fix and order of repair. It takes the place of `references/real-browser-checks.md`.
+- Changed: a founder alone is the default. The agent plans, runs and judges. It gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
