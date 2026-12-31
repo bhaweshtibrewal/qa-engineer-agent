@@ -1,6 +1,6 @@
 # QA Engineer Agent
 
-> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as. Free under Apache-2.0.
+> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Open your page seven ways and see what breaks for a stranger. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Free under Apache-2.0.
 
 QA Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/qa-engineer-agent. Apache-2.0. See NOTICE.
