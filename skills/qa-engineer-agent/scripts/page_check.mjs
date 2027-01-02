@@ -37,7 +37,11 @@ for (const u of urls) {
   if (p.password) stop("no password in an address. Use --state with a test account");
 }
 if (!Number.isInteger(opt.links) || opt.links < 0) stop("--max-links wants a whole number");
-if (opt.state && !fs.existsSync(opt.state)) stop(`no file ${opt.state}`);
+if ("state" in opt) {
+  if (!opt.state) stop("--state wants the sign-in file of a test account, none was named");
+  if (!fs.existsSync(opt.state)) stop(`no file ${opt.state}`);
+  try { JSON.parse(fs.readFileSync(opt.state, "utf8")); } catch { stop(`${opt.state} is no sign-in file of Playwright: it cannot be read as JSON`); }
+}
 if ("shots" in opt && (!opt.shots || fs.existsSync(opt.shots))) stop(`--shots wants a new folder, ${opt.shots || "none"} is there already or missing`);
 
 let chromium;

@@ -2,6 +2,11 @@
 
 All notable changes to QA engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+- Fixed: `page_check.mjs --state` with no file after it (an empty variable in your command) checked the page signed out and did not say so. It stops with exit 2 now.
+- Fixed: a broken sign-in file ended in an error page and exit 1. That code means "a fault was found". The error also showed the first characters of the file. It says NOT CHECKED with exit 2 now and shows nothing of the file.
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

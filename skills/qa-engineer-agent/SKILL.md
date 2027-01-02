@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/qa-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.4"
+  version: "0.5.5"
 ---
 
 # QA Engineer Agent

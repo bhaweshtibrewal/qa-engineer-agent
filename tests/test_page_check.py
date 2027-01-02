@@ -164,3 +164,20 @@ def test_links_are_asked_without_their_content_and_text_is_shown_clean():
     assert "/moved (404)" in out and "/gone (404)" in out, out
     assert "\x1b" not in out and "​" not in out and 'script error: "' in out, out
     assert all(n[:2] in ("1-", "2-") for n in names), names
+
+
+# Sweep of 2 January 2027. No browser is needed: the check stops before it looks for one.
+def test_a_sign_in_file_that_is_missing_or_broken_is_said():
+    if not NODE:
+        return print("SKIPPED: no node here")
+    for more in (("--state",), ("--state", "")):  # an empty variable in the command: the page was checked signed out, without a word
+        code, out = run("http://a.example/", *more)
+        assert code == 2 and "--state wants" in out, out
+    with tempfile.TemporaryDirectory() as d:
+        bad = pathlib.Path(d) / "user.json"
+        for text in ("", '{"cookies": [', "token-of-the-test-user"):
+            bad.write_text(text, encoding="utf-8")
+            code, out = run("http://a.example/", "--state", str(bad))
+            assert code == 2 and "is no sign-in file" in out and "token-of" not in out, out
+        code, out = run("http://a.example/", "--state", d)
+        assert code == 2 and "is no sign-in file" in out, out
